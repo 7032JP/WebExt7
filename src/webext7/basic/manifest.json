@@ -1,0 +1,261 @@
+{
+  "version": "3.51.0",
+  "activationEvents": [
+    "onLanguage:7tbasic",
+    "onDebugResolve:webext7-basic"
+  ],
+  "categories": [
+    "Programming Languages",
+    "Debuggers",
+    "Linters"
+  ],
+  "keywords": [
+    "7T-BASIC",
+    "BASIC",
+    "line number",
+    "renumber"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "7tbasic",
+        "aliases": [
+          "7T-BASIC",
+          "7tbasic"
+        ],
+        "extensions": [
+          ".bas",
+          ".BAS"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "7tbasic",
+        "scopeName": "source.7tbasic",
+        "path": "./syntaxes/7tbasic.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "webext7.basic.renumber",
+        "title": "行番号を振り直す",
+        "category": "WebExt7 BASIC"
+      },
+      {
+        "command": "webext7.basic.addLineNumbers",
+        "title": "行番号の無い行に行番号を付ける",
+        "category": "WebExt7 BASIC"
+      },
+      {
+        "command": "webext7.basic.uppercase",
+        "title": "コードを大文字にする",
+        "category": "WebExt7 BASIC"
+      },
+      {
+        "command": "webext7.basic.onEnter",
+        "title": "改行して次の行番号を入れる",
+        "category": "WebExt7 BASIC"
+      },
+      {
+        "command": "webext7.basic.run",
+        "title": "実行 (BASIC のまま)",
+        "category": "WebExt7 BASIC",
+        "icon": "$(play)"
+      },
+      {
+        "command": "webext7.basic.runCompiled",
+        "title": "コンパイルして実行",
+        "category": "WebExt7 BASIC",
+        "icon": "$(run-all)"
+      },
+      {
+        "command": "webext7.basic.saveT77",
+        "title": "コンパイルして T77 で保存",
+        "category": "WebExt7 BASIC"
+      },
+      {
+        "command": "webext7.basic.saveWav",
+        "title": "コンパイルして WAV で保存",
+        "category": "WebExt7 BASIC"
+      },
+      {
+        "command": "webext7.basic.saveBin",
+        "title": "コンパイルして BIN で保存",
+        "category": "WebExt7 BASIC"
+      },
+      {
+        "command": "webext7.basic.sendWav",
+        "title": "コンパイルして WAV を送出 (実機の CMT へ)",
+        "category": "WebExt7 BASIC"
+      },
+      {
+        "command": "webext7.basic.conformanceCheck",
+        "title": "BASIC のままとコンパイルの結果を比べる",
+        "category": "WebExt7 BASIC"
+      }
+    ],
+    "configurationDefaults": {
+      "[7tbasic]": {
+        "editor.acceptSuggestionOnEnter": "off"
+      }
+    },
+    "keybindings": [
+      {
+        "command": "webext7.basic.onEnter",
+        "key": "enter",
+        "when": "editorTextFocus && !editorReadonly && editorLangId == '7tbasic' && !renameInputVisible && !inSnippetMode"
+      },
+      {
+        "command": "webext7.basic.uppercase",
+        "key": "ctrl+shift+u",
+        "mac": "cmd+shift+u",
+        "when": "editorTextFocus && !editorReadonly && editorLangId == '7tbasic'"
+      },
+      {
+        "command": "webext7.basic.run",
+        "key": "f5",
+        "when": "editorTextFocus && editorLangId == '7tbasic' && !inDebugMode"
+      },
+      {
+        "command": "webext7.basic.runCompiled",
+        "key": "ctrl+f5",
+        "when": "editorTextFocus && editorLangId == '7tbasic'"
+      }
+    ],
+    "configuration": {
+      "title": "WebExt7 BASIC",
+      "properties": {
+        "webext7.basic.fastTape": {
+          "type": "boolean",
+          "default": false,
+          "description": "コンパイルして実行、T77 / WAV での保存、WAV の送出を高速テープで作る。読み込みの時間が短くなる。試験的な機能。"
+        },
+        "webext7.basic.lineNumber.increment": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "description": "行番号の自動入力と振り直しの増分。"
+        },
+        "webext7.basic.lineNumber.start": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 0,
+          "description": "行番号を振り直すときの開始の番号。"
+        },
+        "webext7.basic.autoLineNumber.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "行末で Enter したときに次の行番号を自動挿入する。"
+        },
+        "webext7.basic.autoUppercase": {
+          "type": "boolean",
+          "default": true,
+          "description": "入力時にコード（予約語・変数名・関数名など）を自動で大文字に変換する。文字列リテラル、コメント本文、DATA の値は原文のまま保持する。"
+        }
+      }
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "webext7.basic.run",
+          "when": "resourceLangId == '7tbasic'",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "webext7.basic.run",
+          "when": "resourceLangId == '7tbasic'",
+          "group": "1_run@1"
+        },
+        {
+          "command": "webext7.basic.runCompiled",
+          "when": "resourceLangId == '7tbasic'",
+          "group": "1_run@2"
+        },
+        {
+          "command": "webext7.basic.saveT77",
+          "when": "resourceLangId == '7tbasic'",
+          "group": "1_save@1"
+        },
+        {
+          "command": "webext7.basic.saveWav",
+          "when": "resourceLangId == '7tbasic'",
+          "group": "1_save@2"
+        },
+        {
+          "command": "webext7.basic.sendWav",
+          "when": "resourceLangId == '7tbasic'",
+          "group": "1_save@3"
+        }
+      ]
+    },
+    "breakpoints": [
+      {
+        "language": "7tbasic"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "webext7-basic",
+        "label": "WebExt7 BASIC",
+        "languages": [
+          "7tbasic"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "デバッグする .bas (既定は今のエディタ)",
+                "default": "${file}"
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "description": "実行アドレスで止めてから始める",
+                "default": false
+              },
+              "machine": {
+                "type": "string",
+                "description": "機種 (省略時はパネルの機種)",
+                "enum": [
+                  "fm7",
+                  "fm77",
+                  "fm77av",
+                  "fm77av20",
+                  "fm77av40",
+                  "fm77av20ex",
+                  "fm77av40ex"
+                ]
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "webext7-basic",
+            "request": "launch",
+            "name": "WebExt7 BASIC: デバッグ",
+            "program": "${file}",
+            "stopOnEntry": false
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "WebExt7 BASIC: デバッグ",
+            "description": "7T-BASIC 3.51 でコンパイルして、パネルでデバッグする",
+            "body": {
+              "type": "webext7-basic",
+              "request": "launch",
+              "name": "WebExt7 BASIC: デバッグ",
+              "program": "^\"\\${file}\"",
+              "stopOnEntry": false
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "name": "webext7",
+  "displayName": "WebExt7",
+  "description": "VS Code の中で WebM7 (FM-7 / FM-77 / FM77AV シリーズのシミュレータ) を動かし、BASIC のプログラムを編集・実行・コンパイル・デバッグする。機種選択・ROM 指定・テープとディスク (D77)・ジョイスティックとマウス・T77 / WAV の保存と WAV の送出、他の拡張から呼べる API",
+  "version": "0.3.0",
+  "publisher": "7032",
+  "license": "SEE LICENSE IN LICENSE",
+  "icon": "assets/icon.png",
+  "galleryBanner": {
+    "color": "#000b33",
+    "theme": "dark"
+  },
+  "pricing": "Free",
+  "homepage": "https://github.com/7032JP/WebExt7#readme",
+  "bugs": {
+    "url": "https://github.com/7032JP/WebExt7/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/7032JP/WebExt7.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "WebM7",
+    "FM-7",
+    "FM-77",
+    "FM77AV",
+    "emulator",
+    "retro",
+    "8bit"
+  ],
+  "main": "./dist/extension.cjs",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "webext7.openPanel",
+        "title": "パネルを開く",
+        "category": "WebExt7"
+      },
+      {
+        "command": "webext7.reset",
+        "title": "リセット",
+        "category": "WebExt7"
+      },
+      {
+        "command": "webext7.selectMachine",
+        "title": "機種を選ぶ",
+        "category": "WebExt7"
+      },
+      {
+        "command": "webext7.pickRomFolder",
+        "title": "ROM のフォルダを選ぶ",
+        "category": "WebExt7"
+      },
+      {
+        "command": "webext7.clearRomFiles",
+        "title": "ROM の指定を消す",
+        "category": "WebExt7"
+      },
+      {
+        "command": "webext7.mountTape",
+        "title": "テープを装着する (T77)",
+        "category": "WebExt7"
+      },
+      {
+        "command": "webext7.mountDisk",
+        "title": "ディスクを入れる (D77 など)",
+        "category": "WebExt7"
+      },
+      {
+        "command": "webext7.newDisk",
+        "title": "新しいディスクを入れる",
+        "category": "WebExt7"
+      },
+      {
+        "command": "webext7.saveDisk",
+        "title": "ディスクを D77 で保存",
+        "category": "WebExt7"
+      },
+      {
+        "command": "webext7.ejectDisk",
+        "title": "ディスクを取り出す",
+        "category": "WebExt7"
+      },
+      {
+        "command": "webext7.saveTapeT77",
+        "title": "仮想 CMT に書かれたものを T77 で保存",
+        "category": "WebExt7"
+      },
+      {
+        "command": "webext7.saveTapeWav",
+        "title": "仮想 CMT に書かれたものを WAV で保存",
+        "category": "WebExt7"
+      },
+      {
+        "command": "webext7.sendWav",
+        "title": "WAV を送出する (実機の CMT へ)",
+        "category": "WebExt7"
+      }
+    ],
+    "configuration": {
+      "title": "WebExt7",
+      "properties": {
+        "webext7.machine": {
+          "type": "string",
+          "enum": [
+            "fm7",
+            "fm77",
+            "fm77av",
+            "fm77av20",
+            "fm77av40",
+            "fm77av20ex",
+            "fm77av40ex"
+          ],
+          "enumDescriptions": [
+            "FM-7",
+            "FM-77",
+            "FM77AV",
+            "FM77AV20",
+            "FM77AV40",
+            "FM77AV20EX",
+            "FM77AV40EX"
+          ],
+          "default": "fm7",
+          "description": "パネルで動かす機種"
+        },
+        "webext7.bootMode": {
+          "type": "string",
+          "enum": [
+            "basic",
+            "dos"
+          ],
+          "default": "basic",
+          "description": "起動モード (FM-7 / FM-77 で使う BOOT_BAS.ROM / BOOT_DOS.ROM の選択)"
+        },
+        "webext7.fmCard": {
+          "type": "boolean",
+          "default": false,
+          "description": "FM-7 / FM-77 に FM 音源カードを挿す (ジョイスティックの端子もこのカードにある)。次のリセットから効く。AV 系は内蔵なので関係しない"
+        },
+        "webext7.roms.folder": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "自分の ROM をまとめて選んだフォルダ (URI)。表示用"
+        },
+        "webext7.roms.files": {
+          "type": "object",
+          "default": {},
+          "scope": "machine",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "欄ごとの自分の ROM のファイル (欄 → URI)。ROM の中身は保存しない"
+        },
+        "webext7.roms.source": {
+          "type": "object",
+          "default": {},
+          "scope": "machine",
+          "additionalProperties": {
+            "type": "string",
+            "enum": [
+              "user",
+              "builtin"
+            ]
+          },
+          "description": "欄ごとの供給元 (欄 → \"user\" か \"builtin\")。指定の無い欄は同梱互換 ROM を使う"
+        },
+        "webext7.sendWav.countdown": {
+          "type": "number",
+          "default": 5,
+          "minimum": 0,
+          "maximum": 60,
+          "description": "WAV を送出する前の待ち秒数 (実機で LOADM\"\",,R を打つ時間)"
+        }
+      }
+    }
+  }
+}
